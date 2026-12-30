@@ -1,0 +1,977 @@
+
+/* ==================================================
+   आर्यक्षम — PRIVATE CLIENT / ORDER HISTORY
+   Editorial Luxury Design
+================================================== */
+
+:root {
+    --ivory: #F7F3EC;
+    --paper: #FCFAF6;
+    --cream: #EEE7DC;
+    --sand: #D9CBB9;
+    --taupe: #A48C70;
+    --gold: #B59A6A;
+    --espresso: #49372C;
+    --dark: #30231D;
+    --muted: #8A7C70;
+    --line: #DDD4C8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.orders-page-body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--dark);
+    font-family: "DM Sans", sans-serif;
+}
+
+/* ---------------- HEADER ---------------- */
+
+.orders-header {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+}
+
+.orders-header-inner {
+    max-width: 1440px;
+    min-height: 100px;
+    margin: auto;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.orders-brand {
+    color: var(--espresso);
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.orders-nav {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.orders-nav a {
+    color: var(--espresso);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.orders-nav a:hover {
+    color: var(--gold);
+}
+
+/* ---------------- MAIN CANVAS ---------------- */
+
+.orders-main {
+    min-height: 650px;
+    padding: 0 7% 110px;
+}
+
+.orders-container {
+    max-width: 1120px;
+    margin: auto;
+}
+
+/* ---------------- EDITORIAL INTRO ---------------- */
+
+.orders-heading {
+    position: relative;
+    padding: 105px 0 65px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--line);
+}
+
+.orders-eyebrow {
+    display: block;
+    margin-bottom: 23px;
+    color: var(--taupe);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.orders-heading h1 {
+    margin: 0;
+    color: var(--dark);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(65px, 8vw, 105px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: .95;
+}
+
+.orders-heading h1 span {
+    color: var(--gold);
+}
+
+.orders-heading p {
+    max-width: 420px;
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 2;
+}
+
+/* ---------------- MESSAGES ---------------- */
+
+.orders-message {
+    margin: 20px 0;
+    font-size: 12px;
+}
+
+.orders-error {
+    color: #984F43;
+}
+
+.orders-loading {
+    padding: 45px 0;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ---------------- ORDER COLLECTION ---------------- */
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Each order is an editorial section, not a card */
+
+.order-card {
+    padding: 42px 0 38px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+    transition: none;
+}
+
+.order-card:hover {
+    box-shadow: none;
+}
+
+/* ---------------- ORDER ID + STATUS ---------------- */
+
+.order-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 25px;
+    border-bottom: 0;
+}
+
+.order-card-identity {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-card-label {
+    margin-bottom: 8px;
+    color: var(--taupe);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.order-card-identity h2 {
+    margin: 0;
+    color: var(--espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    overflow-wrap: anywhere;
+}
+
+.order-card-identity p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .4px;
+}
+
+/* Status becomes a discreet editorial label */
+
+.order-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 0;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--espresso);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.order-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.order-status.delivered::before {
+    background: #71836C;
+}
+
+.order-status.cancelled::before {
+    background: #A75C50;
+}
+
+.order-status.shipped::before {
+    background: #778B8B;
+}
+
+.order-status.processing::before {
+    background: #B59A6A;
+}
+
+.order-status.pending::before {
+    background: #B59A6A;
+}
+
+/* ---------------- ORDER META ---------------- */
+
+.order-card-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 35px;
+    padding: 0 0 25px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .7px;
+}
+
+/* ---------------- PRODUCT SELECTION ---------------- */
+
+.order-card-items {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0;
+    border-top: 1px solid var(--line);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 22px 0;
+    border-top: 0;
+}
+
+.order-item-product {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    min-width: 0;
+}
+
+.order-product-image {
+    display: block;
+    width: 105px;
+    height: 125px;
+    padding: 7px;
+    flex-shrink: 0;
+    background: var(--cream);
+    object-fit: contain;
+}
+
+.order-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.order-product-name {
+    color: var(--espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.order-item-info span:last-child {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.order-item-subtotal {
+    color: var(--espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ---------------- PAYMENT + TOTAL ---------------- */
+
+.order-card-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 12px;
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+}
+
+.order-payment-info,
+.order-total {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.order-payment-info span,
+.order-total span {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.order-payment-info strong {
+    color: var(--espresso);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.order-total {
+    text-align: right;
+}
+
+.order-total strong {
+    color: var(--dark);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* ---------------- ACTION ---------------- */
+
+.order-card-action {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.order-details-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--espresso);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .3s ease;
+}
+
+.order-details-link span {
+    font-size: 17px;
+    transition: transform .3s ease;
+}
+
+.order-details-link:hover {
+    color: var(--gold);
+}
+
+.order-details-link:hover span {
+    transform: translateX(5px);
+}
+
+/* ---------------- EMPTY STATE ---------------- */
+
+.empty-orders {
+    padding: 95px 20px;
+    text-align: center;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.empty-orders-icon {
+    margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 27px;
+}
+
+.empty-orders h2 {
+    margin: 0;
+    color: var(--espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 43px;
+    font-weight: 400;
+}
+
+.empty-orders p {
+    max-width: 390px;
+    margin: 15px auto 28px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.empty-orders .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 28px;
+    background: var(--espresso);
+    border: 1px solid var(--espresso);
+    border-radius: 0;
+    color: var(--paper) !important;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all .3s ease;
+}
+
+.empty-orders .primary-btn:hover {
+    background: transparent;
+    color: var(--espresso) !important;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.orders-footer {
+    padding: 65px 25px 22px;
+    background: #EEE7DC;
+    text-align: center;
+}
+
+.orders-footer-brand h2 {
+    margin: 0;
+    color: var(--espresso);
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: 33px;
+    font-weight: 500;
+}
+
+.orders-footer-brand p {
+    margin: 10px 0;
+    color: var(--taupe);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.orders-footer-brand span {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.orders-footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin: 35px 0;
+}
+
+.orders-footer-links a {
+    color: var(--espresso);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.orders-footer-links a:hover {
+    color: var(--gold);
+}
+
+.orders-footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 700px) {
+    .orders-header-inner {
+        min-height: 78px;
+        padding: 0 20px;
+    }
+
+    .orders-brand {
+        font-size: 27px;
+    }
+
+    .orders-nav {
+        gap: 17px;
+    }
+
+    .orders-nav a {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .orders-main {
+        padding: 0 22px 75px;
+    }
+
+    .orders-heading {
+        padding: 75px 0 42px;
+        margin-bottom: 15px;
+    }
+
+    .orders-heading h1 {
+        font-size: 67px;
+    }
+
+    .order-card {
+        padding: 30px 0;
+    }
+
+    .order-card-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .order-item-product {
+        gap: 14px;
+    }
+
+    .order-product-image {
+        width: 78px;
+        height: 96px;
+    }
+
+    .order-product-name {
+        font-size: 21px;
+    }
+
+    .order-item-subtotal {
+        font-size: 19px;
+    }
+
+    .order-card-summary {
+        gap: 10px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .orders-header-inner {
+        padding: 0 14px;
+    }
+
+    .orders-nav {
+        gap: 11px;
+    }
+
+    .orders-nav a {
+        font-size: 6px;
+        letter-spacing: .7px;
+    }
+
+    .orders-main {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+    .orders-heading h1 {
+        font-size: 55px;
+    }
+
+    .order-item {
+        gap: 10px;
+    }
+
+    .order-product-image {
+        width: 65px;
+        height: 80px;
+    }
+
+    .order-product-name {
+        font-size: 18px;
+    }
+
+    .order-item-subtotal {
+        font-size: 17px;
+    }
+
+    .order-card-footer {
+        gap: 12px;
+    }
+
+    .order-total strong {
+        font-size: 31px;
+    }
+
+    .orders-footer-links {
+        gap: 20px;
+    }
+}
+
+/* =========================================
+   REFINEMENT — COMPACT LUXURY
+========================================= */
+
+/* Page heading */
+.orders-heading {
+    padding: 72px 0 42px;
+    margin-bottom: 20px;
+}
+
+.orders-heading h1 {
+    font-size: clamp(52px, 6vw, 76px);
+    letter-spacing: -1px;
+}
+
+.orders-heading p {
+    font-size: 11px;
+    margin-top: 17px;
+}
+
+/* Header */
+.orders-header-inner {
+    min-height: 82px;
+}
+
+.orders-brand {
+    font-size: 30px;
+}
+
+.orders-nav {
+    gap: 30px;
+}
+
+/* Order sections */
+.order-card {
+    padding: 30px 0;
+}
+
+.order-card-identity h2 {
+    font-size: 25px;
+}
+
+.order-card-header {
+    padding-bottom: 18px;
+}
+
+.order-card-summary {
+    padding-bottom: 18px;
+}
+
+/* Product images and names */
+.order-product-image {
+    width: 82px;
+    height: 98px;
+}
+
+.order-item {
+    padding: 16px 0;
+}
+
+.order-item-product {
+    gap: 18px;
+}
+
+.order-product-name {
+    font-size: 21px;
+}
+
+.order-item-subtotal {
+    font-size: 20px;
+}
+
+/* Total */
+.order-card-footer {
+    padding: 19px 0;
+}
+
+.order-total strong {
+    font-size: 31px;
+}
+
+/* View Order Details — remove inherited blue styling */
+.order-card-action .order-details-link,
+.order-card-action .order-details-link:link,
+.order-card-action .order-details-link:visited,
+.order-card-action .order-details-link:active {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--espresso) !important;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-decoration: none !important;
+    text-transform: uppercase;
+}
+
+.order-card-action .order-details-link:hover {
+    background: transparent !important;
+    color: var(--gold) !important;
+    text-decoration: none !important;
+}
+
+.order-card-action .order-details-link span {
+    color: inherit;
+    font-size: 15px;
+}
+
+/* Footer */
+.orders-footer {
+    padding-top: 45px;
+}
+
+.orders-footer-brand h2 {
+    font-size: 28px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .orders-heading {
+        padding: 55px 0 32px;
+    }
+
+    .orders-heading h1 {
+        font-size: 55px;
+    }
+
+    .order-card {
+        padding: 25px 0;
+    }
+
+    .order-product-image {
+        width: 68px;
+        height: 82px;
+    }
+
+    .order-product-name {
+        font-size: 19px;
+    }
+
+    .order-total strong {
+        font-size: 27px;
+    }
+}
+
+/* Refine page title and order ID scale */
+
+.orders-heading h1 {
+    font-size: clamp(44px, 4.5vw, 58px) !important;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+}
+
+.order-card-identity h2 {
+    font-size: 20px !important;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+}
+
+.orders-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.order-card-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+    .orders-heading h1 {
+        font-size: 43px !important;
+    }
+
+    .order-card-identity h2 {
+        font-size: 18px !important;
+    }
+}
+
+/* FINAL SIZE BALANCE */
+
+/* Smaller order ID */
+.order-card-identity h2 {
+    font-size: 16px !important;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.order-card-label {
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+/* Larger product image */
+.order-product-image {
+    width: 125px;
+    height: 145px;
+    padding: 5px;
+}
+
+/* Larger product name */
+.order-product-name {
+    font-size: 25px;
+    line-height: 1.25;
+}
+
+/* Better product spacing */
+.order-item-product {
+    gap: 24px;
+}
+
+.order-item {
+    padding: 22px 0;
+}
+
+/* Product price */
+.order-item-subtotal {
+    font-size: 22px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 700px) {
+    .order-card-identity h2 {
+        font-size: 15px !important;
+    }
+
+    .order-product-image {
+        width: 100px;
+        height: 120px;
+    }
+
+    .order-product-name {
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   SPACING & VISUAL SEPARATION
+========================================= */
+
+/* Separate individual orders */
+.orders-list {
+    gap: 38px;
+}
+
+.order-card {
+    padding: 30px 28px;
+    margin-bottom: 0;
+    background: #FAF7F1;
+    border: 1px solid #DED4C7;
+}
+
+/* Separate order heading from summary */
+.order-card-header {
+    padding-bottom: 24px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #DDD4C8;
+}
+
+/* Give order summary its own breathing room */
+.order-card-summary {
+    gap: 18px 35px;
+    padding: 12px 0 24px;
+}
+
+/* Separate product area */
+.order-card-items {
+    padding: 12px 0;
+    border-top: 1px solid #DDD4C8;
+}
+
+.order-item {
+    padding: 22px 0;
+}
+
+.order-item + .order-item {
+    border-top: 1px solid #E9E1D7;
+}
+
+/* Give product image and information room */
+.order-item-product {
+    gap: 25px;
+}
+
+/* Separate payment and total */
+.order-card-footer {
+    margin-top: 15px;
+    padding: 25px 0;
+    border-top: 1px solid #DDD4C8;
+}
+
+/* Separate action area */
+.order-card-action {
+    margin-top: 5px;
+    padding-top: 22px;
+    border-top: 1px solid #DDD4C8;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .orders-list {
+        gap: 24px;
+    }
+
+    .order-card {
+        padding: 22px 16px;
+    }
+
+    .order-card-header {
+        padding-bottom: 18px;
+    }
+
+    .order-card-summary {
+        gap: 12px;
+        padding-bottom: 18px;
+    }
+
+    .order-item {
+        padding: 17px 0;
+    }
+
+    .order-card-footer {
+        padding: 20px 0;
+    }
+}

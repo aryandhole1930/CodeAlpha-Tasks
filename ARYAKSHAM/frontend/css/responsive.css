@@ -1,0 +1,206 @@
+
+/* =========================================
+   SHOPEASE - RESPONSIVE STYLES
+========================================= */
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 18px 0;
+    }
+
+    .search-bar {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .hero-content {
+        gap: 25px;
+    }
+
+    .hero-image-card {
+        width: 290px;
+        height: 280px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 650px) {
+
+    .announcement-bar {
+        font-size: 10px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .nav-actions a {
+        gap: 4px;
+        font-size: 11px;
+    }
+
+    .nav-icon {
+        font-size: 15px;
+    }
+
+    .category-links {
+        gap: 22px;
+    }
+
+    /* Hero */
+
+    .hero-section {
+        padding: 55px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 39px;
+    }
+
+    .hero-text p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-highlights {
+        justify-content: center;
+        gap: 22px;
+    }
+
+    /* Hero Illustration */
+
+    .hero-image-card {
+        width: 280px;
+        height: 260px;
+        margin-top: 25px;
+    }
+
+    .hero-glow {
+        top: 45px;
+        left: 55px;
+        width: 170px;
+        height: 170px;
+    }
+
+    .hero-product {
+        width: 70px;
+        height: 75px;
+    }
+
+    .hero-product span {
+        font-size: 27px;
+    }
+
+    .hero-center strong {
+        font-size: 23px;
+    }
+
+    .product-one {
+        top: 12px;
+        left: 10px;
+    }
+
+    .product-two {
+        top: 12px;
+        right: 10px;
+    }
+
+    .product-three {
+        right: 25px;
+        bottom: 10px;
+    }
+
+    .hero-floating-card {
+        bottom: 12px;
+        left: -8px;
+        padding: 11px;
+    }
+
+    /* Sections */
+
+    .section {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* Benefits */
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Footer */
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+}
+
+/* ---------- SMALL MOBILE ---------- */
+
+@media (max-width: 380px) {
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .nav-actions a {
+        font-size: 10px;
+    }
+
+    .hero-text h1 {
+        font-size: 33px;
+    }
+
+    .hero-highlights {
+        gap: 15px;
+    }
+}

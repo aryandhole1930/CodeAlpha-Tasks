@@ -1,0 +1,875 @@
+
+/* =========================================
+   ARYAKSHAM — PRODUCT DETAILS
+   Editorial Luxury Collection
+========================================= */
+
+:root {
+    --pd-ivory: #F3EDE3;
+    --pd-light: #FAF7F1;
+    --pd-sand: #E8DED0;
+    --pd-taupe: #A48C70;
+    --pd-gold: #B59A6A;
+    --pd-brown: #49372C;
+    --pd-dark: #30231D;
+    --pd-muted: #88796B;
+    --pd-border: #DED4C7;
+}
+
+/* Page foundation */
+
+body.product-details-page-body {
+    margin: 0;
+    background: var(--pd-light) !important;
+    color: var(--pd-dark);
+    font-family: "DM Sans", sans-serif;
+}
+
+.product-details-page-body * {
+    box-sizing: border-box;
+}
+
+.product-details-page-body .announcement-bar {
+    display: none !important;
+}
+
+.product-details-page-body a {
+    color: inherit;
+}
+
+/* Header */
+
+.product-details-page-body .header {
+    position: relative;
+    z-index: 5;
+    background: var(--pd-light) !important;
+    border-bottom: 1px solid var(--pd-border);
+    box-shadow: none !important;
+}
+
+.product-details-page-body .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 75px;
+    width: 90%;
+    margin: auto;
+}
+
+.product-details-page-body .nav-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-left: auto;
+}
+
+.product-details-page-body .nav-actions a {
+    color: #49372C !important;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.product-details-page-body .logo {
+    color: var(--pd-dark) !important;
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.product-details-page-body .nav-actions a:hover {
+    color: var(--pd-gold) !important;
+}
+
+.product-details-page-body .cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: var(--pd-brown);
+    color: white;
+    font-size: 10px;
+}
+
+/* Category navigation */
+
+.product-details-page-body .category-nav {
+    position: relative;
+    background: var(--pd-light) !important;
+    border-bottom: 1px solid var(--pd-border);
+    box-shadow: none !important;
+}
+
+.product-category-nav-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 35px;
+}
+
+.product-back-home {
+    position: absolute;
+    left: 35px;
+    color: var(--pd-muted) !important;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.product-back-home {
+    color: #49372C !important;
+}
+
+.product-back-home:hover {
+    color: #30231D !important;
+}
+
+.product-details-page-body .category-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 42px;
+    margin: 0 auto;
+}
+
+.product-details-page-body .category-links a {
+    position: relative;
+    padding: 18px 0;
+    color: var(--pd-brown) !important;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-decoration: none !important;
+    text-transform: uppercase;
+}
+
+.product-details-page-body .category-links a::after {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    left: 0;
+    height: 1px;
+    background: var(--pd-gold);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.product-details-page-body .category-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Main section */
+
+.product-details-main {
+    min-height: 650px;
+    padding: 25px 0 100px;
+    background: var(--pd-light);
+}
+
+.product-details-main > .container {
+    width: min(1320px, 90%);
+    margin: auto;
+}
+
+/* Breadcrumb */
+
+.product-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 38px;
+    color: var(--pd-muted);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+}
+
+.product-breadcrumb a {
+    color: var(--pd-muted) !important;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.product-breadcrumb a:hover {
+    color: var(--pd-gold) !important;
+}
+
+.product-breadcrumb span:last-child {
+    color: var(--pd-brown);
+}
+
+/* Product layout */
+
+.product-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(380px, 0.88fr);
+    align-items: stretch;
+    gap: clamp(55px, 8vw, 125px);
+}
+
+/* Product image panel */
+
+.product-details-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 650px;
+    padding: 55px;
+    overflow: hidden;
+    background: #EDE5D9;
+}
+
+.product-details-image::before {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(164, 140, 112, 0.35);
+    content: "";
+    pointer-events: none;
+}
+
+.product-details-image::after {
+    position: absolute;
+    right: 34px;
+    bottom: 30px;
+    color: rgba(73, 55, 44, 0.55);
+    content: "ARYAKSHAM  /  THE COLLECTION";
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    pointer-events: none;
+}
+
+.product-details-image img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 540px;
+    object-fit: contain;
+    object-position: center;
+    mix-blend-mode: multiply;
+}
+
+.product-image-placeholder {
+    color: var(--pd-muted);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    text-align: center;
+}
+
+/* Product information */
+
+.product-details-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px 0;
+}
+
+.product-details-info .product-category {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--pd-taupe);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.product-details-info h1 {
+    max-width: 570px;
+    margin: 0;
+    color: var(--pd-dark);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(43px, 4.5vw, 65px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -1px;
+}
+
+.product-details-description {
+    max-width: 490px;
+    margin: 25px 0 28px;
+    color: #76695D;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 2;
+}
+
+.product-details-price {
+    width: 100%;
+    margin: 0;
+    padding: 23px 0;
+    border-top: 1px solid var(--pd-border);
+    border-bottom: 1px solid var(--pd-border);
+    color: var(--pd-brown);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.product-details-stock {
+    margin: 18px 0 24px;
+    color: #758064;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* Quantity selector */
+
+.product-quantity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 28px;
+}
+
+.product-quantity label {
+    color: var(--pd-brown);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-quantity input {
+    width: 75px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--pd-border) !important;
+    border-radius: 0 !important;
+    outline: none;
+    background: transparent !important;
+    color: var(--pd-dark);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    box-shadow: none !important;
+}
+
+.product-quantity input:focus {
+    border-color: var(--pd-gold) !important;
+}
+
+/* Purchase buttons */
+
+.product-details-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 12px;
+}
+
+.product-details-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    padding: 14px 18px;
+    border: 1px solid var(--pd-brown) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--pd-brown) !important;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.product-details-actions #addToCartButton {
+    background: var(--pd-brown) !important;
+    color: var(--pd-light) !important;
+}
+
+.product-details-actions #addToCartButton:hover {
+    border-color: var(--pd-dark) !important;
+    background: var(--pd-dark) !important;
+}
+
+.product-details-actions #buyNowButton:hover {
+    background: var(--pd-brown) !important;
+    color: var(--pd-light) !important;
+}
+
+.product-details-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Cart feedback */
+
+#cartMessage {
+    min-height: 20px;
+    margin-top: 17px;
+    color: var(--pd-taupe);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Loading and error states */
+
+.loading-message {
+    padding: 90px 20px;
+    color: var(--pd-muted);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.loading-message a {
+    color: var(--pd-brown);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Footer */
+
+.product-details-page-body .footer {
+    padding: 55px 0 0;
+    border-top: 1px solid var(--pd-border);
+    background: #EDE5D9 !important;
+    color: var(--pd-dark);
+    box-shadow: none !important;
+}
+
+.product-details-page-body .footer-content {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 42px;
+    text-align: center;
+}
+
+.product-details-page-body .footer-logo {
+    margin: 0 0 12px;
+    font-size: 36px;
+}
+
+.product-details-page-body .footer-brand p {
+    margin: 8px 0 13px;
+    color: var(--pd-brown);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.product-details-page-body .footer-brand span {
+    color: var(--pd-muted);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+.product-details-page-body .footer-bottom {
+    padding: 17px 20px;
+    border-top: 1px solid var(--pd-border);
+    color: var(--pd-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .product-details-page-body .navbar {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .product-details-page-body .search-bar {
+        display: none;
+    }
+
+    .product-details-page-body .nav-actions {
+        gap: 18px;
+    }
+
+    .product-details-layout {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 40px;
+    }
+
+    .product-details-image {
+        min-height: 550px;
+        padding: 35px;
+    }
+
+    .product-details-image img {
+        height: 460px;
+    }
+
+    .product-details-info h1 {
+        font-size: 47px;
+    }
+
+    .product-details-page-body .category-links {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .product-details-page-body .navbar {
+        width: 92%;
+        min-height: 78px;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .product-details-page-body .logo {
+        font-size: 29px;
+    }
+
+    .product-details-page-body .nav-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .product-details-page-body .nav-actions a {
+        font-size: 9px;
+    }
+
+    .product-category-nav-inner {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 5%;
+    }
+
+    .product-back-home {
+        position: static;
+        font-size: 9px;
+    }
+
+    .product-details-page-body .category-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 24px;
+        overflow-x: auto;
+        padding: 0 0 3px;
+    }
+
+    .product-details-page-body .category-links a {
+        flex-shrink: 0;
+        padding: 10px 0;
+        font-size: 9px;
+    }
+
+    .product-details-page-body .category-links a::after {
+        bottom: 3px;
+    }
+
+    .product-details-main {
+        padding: 20px 0 60px;
+    }
+
+    .product-details-main > .container {
+        width: 90%;
+    }
+
+    .product-breadcrumb {
+        margin: 8px 0 22px;
+        font-size: 9px;
+    }
+
+    .product-details-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .product-details-image {
+        min-height: 420px;
+        padding: 30px;
+    }
+
+    .product-details-image::before {
+        inset: 12px;
+    }
+
+    .product-details-image img {
+        height: 350px;
+    }
+
+    .product-details-info {
+        padding: 5px 0;
+    }
+
+    .product-details-info .product-category {
+        margin-bottom: 14px;
+        font-size: 9px;
+    }
+
+    .product-details-info h1 {
+        font-size: 43px;
+    }
+
+    .product-details-description {
+        margin: 17px 0 22px;
+        font-size: 12px;
+    }
+
+    .product-details-price {
+        padding: 18px 0;
+        font-size: 30px;
+    }
+
+    .product-details-actions {
+        gap: 9px;
+    }
+
+    .product-details-actions button {
+        min-height: 50px;
+        padding: 12px 8px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .product-details-page-body .footer {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 380px) {
+    .product-details-info h1 {
+        font-size: 37px;
+    }
+
+    .product-details-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Compact luxury layout */
+
+.product-details-page-body .navbar {
+    min-height: 75px;
+}
+
+.product-details-page-body .logo {
+    font-size: 30px;
+}
+
+.product-details-main {
+    padding: 25px 0 65px;
+}
+
+.product-details-main > .container {
+    width: min(1200px, 90%);
+}
+
+.product-details-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+    gap: 65px;
+}
+
+.product-details-image {
+    min-height: 510px;
+    padding: 35px;
+}
+
+.product-details-image img {
+    height: 430px;
+}
+
+.product-details-info h1 {
+    font-size: clamp(38px, 3.8vw, 48px);
+    line-height: 1.08;
+}
+
+.product-details-description {
+    margin: 18px 0 22px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.product-details-price {
+    padding: 17px 0;
+    font-size: 28px;
+}
+
+.product-details-stock {
+    margin: 14px 0 19px;
+}
+
+.product-quantity {
+    margin-bottom: 20px;
+}
+
+.product-details-actions button {
+    min-height: 46px;
+    font-size: 9px;
+}
+
+#cartMessage {
+    margin-top: 12px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+    .product-details-image {
+        min-height: 380px;
+    }
+
+    .product-details-image img {
+        height: 320px;
+    }
+
+    .product-details-info h1 {
+        font-size: 38px;
+    }
+}
+.product-details-page-body a.product-back-home,
+.product-details-page-body .product-category-nav-inner a.product-back-home {
+    color: #49372C !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+
+.product-details-page-body a.product-back-home span {
+    color: #49372C !important;
+}
+
+/* =========================================
+   ARYAKSHAM — LOGIN REQUIRED MODAL
+========================================= */
+
+.login-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 26, 20, 0.58);
+    backdrop-filter: blur(5px);
+}
+
+.login-modal {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 48px 38px 38px;
+    background: #FAF7F1;
+    border: 1px solid #D8C8B3;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+    animation: loginModalAppear 0.25s ease;
+}
+
+.login-modal-brand {
+    display: block;
+    margin-bottom: 25px;
+    color: #49372C;
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.login-modal-eyebrow {
+    color: #A48C70;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.login-modal h2 {
+    margin: 14px 0;
+    color: #30231D;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.login-modal h2 span {
+    color: #B59A6A;
+}
+
+.login-modal p {
+    max-width: 320px;
+    margin: 0 auto 30px;
+    color: #88796B;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.login-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.login-modal-actions button {
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #49372C;
+    border-radius: 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#cancelLoginModal {
+    background: transparent;
+    color: #49372C;
+}
+
+#cancelLoginModal:hover {
+    background: #EDE5D9;
+}
+
+#confirmLoginModal {
+    background: #49372C;
+    color: #FAF7F1;
+}
+
+#confirmLoginModal:hover {
+    background: #30231D;
+}
+
+@keyframes loginModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .login-modal {
+        padding: 38px 22px 28px;
+    }
+
+    .login-modal h2 {
+        font-size: 32px;
+    }
+}

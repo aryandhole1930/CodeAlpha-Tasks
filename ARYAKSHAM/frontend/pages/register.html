@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | आर्यक्षम</title>
+    <meta name="description" content="Create your आर्यक्षम account and discover timeless contemporary Indian fashion.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/register.css">
+
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/register.js" defer></script>
+</head>
+
+<body>
+
+<main class="register-page">
+
+    <section class="register-editorial">
+
+        <a href="../index.html" class="register-brand">
+            <span class="brand-emblem">अ</span>
+            <span class="brand-wordmark">आर्यक्षम</span>
+        </a>
+
+        <div class="register-editorial-copy">
+            <span class="editorial-label">A NEW EXPRESSION OF YOU</span>
+
+            <h1>
+                A journey of
+                <em>timeless elegance.</em>
+            </h1>
+
+            <p>
+                Discover thoughtfully curated fashion,
+                where Indian heritage meets contemporary style.
+            </p>
+
+            <span class="editorial-caption">
+                ROOTED IN HERITAGE. SHAPED BY MODERNITY.
+            </span>
+        </div>
+
+        <div class="editorial-footer">
+            <span>CRAFTED WITH INTENTION.</span>
+            <span>01 / आर्यक्षम</span>
+        </div>
+
+    </section>
+
+    <section class="register-content">
+
+        <a href="../home.html" class="back-to-store">
+            <span>←</span> EXPLORE THE COLLECTION
+        </a>
+
+        <div class="register-form-wrapper">
+
+            <div class="register-heading">
+                <span class="register-eyebrow">BECOME A PART OF OUR WORLD</span>
+
+                <h2>Create your <em>account.</em></h2>
+
+                <p>
+                    A few details to begin your journey with आर्यक्षम.
+                </p>
+            </div>
+
+            <form id="registerForm" class="register-form">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="first_name">FIRST NAME</label>
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            placeholder="Your first name"
+                            autocomplete="given-name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">LAST NAME</label>
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            placeholder="Your last name"
+                            autocomplete="family-name"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="username">USERNAME</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">EMAIL ADDRESS</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">PHONE NUMBER</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        maxlength="15"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password (minimum 8 characters)"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="registerButton" class="register-submit">
+                    <span>CREATE YOUR ACCOUNT</span>
+                    <span class="submit-arrow">↗</span>
+                </button>
+
+                <p id="registerMessage" class="register-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="register-divider">
+                <span></span>
+                <span>ALREADY A MEMBER?</span>
+                <span></span>
+            </div>
+
+            <p class="login-prompt">
+                Welcome back to our world.
+                <a href="login.html">Sign in to your account</a>
+            </p>
+
+        </div>
+
+        <footer class="register-footer">
+            <span>© 2026 आर्यक्षम</span>
+            <span>DEFINED BY ELEGANCE.</span>
+        </footer>
+
+    </section>
+
+</main>
+
+</body>
+</html>

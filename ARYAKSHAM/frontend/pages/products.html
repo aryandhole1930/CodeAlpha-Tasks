@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Explore the thoughtfully curated fashion collections at आर्यक्षम. Discover timeless styles for every expression."
+    >
+
+    <title>Explore the Collection | आर्यक्षम</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/products.css">
+
+    <!-- JavaScript -->
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/products.js" defer></script>
+    <script src="../js/cart.js" defer></script>
+</head>
+
+<body class="products-page-body">
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        AN EXPRESSION OF TIMELESS ELEGANCE
+    </div>
+  
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="../home.html" class="logo">
+                आर्यक्षम
+            </a>
+
+            <!-- Search -->
+            <form class="search-bar" id="searchForm">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Discover something timeless..."
+                    aria-label="Search products"
+                >
+
+                <button type="submit" aria-label="Search">
+                    Search
+                </button>
+            </form>
+
+    
+           <!-- Header Actions -->
+            <nav class="nav-actions">
+                <a href="login.html" id="accountLink">Account</a>
+
+                <a href="orders.html" id="ordersLink">My Orders</a>
+
+                <a href="cart.html">
+                    Bag
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+   <!-- Category Navigation -->
+<nav class="category-nav">
+    <div class="category-nav-inner">
+
+        <a href="../home.html" class="back-home-link">
+            <span>←</span> BACK TO HOME
+        </a>
+
+        <div class="container category-links">
+            <a href="products.html">All Collections</a>
+            <a href="products.html?category=1">Men</a>
+            <a href="products.html?category=2">Women</a>
+            <a href="products.html?category=3">Unisex</a>
+            <a href="products.html?category=4">Accessories</a>
+        </div>
+
+    </div>
+</nav>
+
+
+    <!-- Main Products Page -->
+    <main class="products-page">
+
+        <div class="container">
+
+            <!-- Collection Introduction -->
+            <section class="products-heading">
+
+                <div class="products-heading-content">
+
+                   
+
+                    <span class="section-label">
+                        THE WORLD OF आर्यक्षम
+                    </span>
+
+                    <h1>
+                        Discover the Collection
+                    </h1>
+
+                    <p>
+                        Thoughtfully chosen expressions of style,
+                        crafted to celebrate elegance beyond time.
+                    </p>
+
+                </div>
+
+                <div class="products-heading-decoration" aria-hidden="true">
+                    अ
+                </div>
+
+            </section>
+
+
+            <!-- Product Browsing Layout -->
+            <section class="products-layout">
+
+                
+
+
+                <!-- Products Content -->
+                <div class="products-content">
+
+                    <!-- Product Toolbar -->
+                    <div class="products-toolbar">
+
+                        <p id="productResultCount">
+                            Discovering products...
+                        </p>
+
+                        <div class="products-sort">
+
+                            <label for="sortProducts">
+                                Sort by
+                            </label>
+
+                            <select
+                                id="sortProducts"
+                                aria-label="Sort products"
+                            >
+                                <option value="default">
+                                    Recommended
+                                </option>
+
+                                <option value="price-low">
+                                    Price: Low to High
+                                </option>
+
+                                <option value="price-high">
+                                    Price: High to Low
+                                </option>
+
+                                <option value="name">
+                                    Name: A to Z
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Dynamic Product Grid -->
+                    <div class="product-grid" id="productGrid">
+
+                        <p class="loading-message">
+                            Curating your collection...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <h2 class="logo footer-logo">
+                    आर्यक्षम
+                </h2>
+
+                <p>
+                    Elegance Beyond Time.
+                </p>
+
+                <span>
+                    A CONTEMPORARY FASHION HOUSE
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 आर्यक्षम. All rights reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

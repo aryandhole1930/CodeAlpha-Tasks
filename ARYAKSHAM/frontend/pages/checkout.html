@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Complete your order at आर्यक्षम. A considered shopping experience, delivered with care.">
+
+    <title>Secure Checkout | आर्यक्षम</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/cart.js" defer></script>
+    <script src="../js/checkout.js" defer></script>
+</head>
+
+<body class="checkout-page-body">
+
+    <header class="checkout-header">
+        <div class="checkout-header-inner">
+
+            <a href="../home.html" class="checkout-brand">
+                आर्यक्षम
+            </a>
+
+            <a href="cart.html" class="checkout-back-link">
+                <span>←</span> BACK TO BAG
+            </a>
+
+        </div>
+    </header>
+
+    <main class="checkout-main">
+
+        <div class="checkout-container">
+
+            <section class="checkout-heading">
+                <span class="checkout-eyebrow">THE FINAL STEP</span>
+
+                <h1>Complete Your Order<span>.</span></h1>
+
+                <p>
+                    A few details, and your chosen pieces will be on their way.
+                </p>
+            </section>
+
+            <div id="checkoutMessage"
+                 class="checkout-message"
+                 role="status">
+            </div>
+
+            <div class="checkout-layout">
+
+                <!-- SHIPPING AND PAYMENT -->
+
+                <section class="checkout-form-section">
+
+                    <div class="checkout-section-heading">
+                        <span>01</span>
+                        <h2>Delivery Information</h2>
+                    </div>
+
+                    <form id="checkoutForm">
+
+                        <div class="checkout-form-grid">
+
+                            <div class="form-group checkout-full-width">
+                                <label for="fullName">Full Name</label>
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div class="form-group checkout-full-width">
+                                <label for="phone">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="10-digit mobile number"
+                                    pattern="[0-9]{10}"
+                                    maxlength="10"
+                                    autocomplete="tel"
+                                    required>
+                            </div>
+
+                            <div class="form-group checkout-full-width">
+                                <label for="address">Delivery Address</label>
+                                <textarea
+                                    id="address"
+                                    name="address"
+                                    placeholder="House number, street, area"
+                                    rows="3"
+                                    autocomplete="street-address"
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    placeholder="Your city"
+                                    autocomplete="address-level2"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input
+                                    type="text"
+                                    id="state"
+                                    name="state"
+                                    placeholder="Your state"
+                                    autocomplete="address-level1"
+                                    required>
+                            </div>
+
+                            <div class="form-group checkout-full-width">
+                                <label for="postalCode">Postal Code</label>
+                                <input
+                                    type="text"
+                                    id="postalCode"
+                                    name="postalCode"
+                                    placeholder="6-digit PIN code"
+                                    pattern="[0-9]{6}"
+                                    maxlength="6"
+                                    autocomplete="postal-code"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="checkout-payment-section">
+
+                            <div class="checkout-section-heading">
+                                <span>02</span>
+                                <h2>Payment Method</h2>
+                            </div>
+
+                            <div class="payment-options">
+
+                                <label class="payment-option">
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="cod"
+                                        checked
+                                        required>
+
+                                    <span class="payment-option-content">
+                                        <strong>Cash on Delivery</strong>
+                                        <small>Pay when your order arrives.</small>
+                                    </span>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="online">
+
+                                    <span class="payment-option-content">
+                                        <strong>Online Payment</strong>
+                                        <small>Demo payment option.</small>
+                                    </span>
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="placeOrderButton"
+                            class="checkout-place-order-btn">
+                            PLACE ORDER
+                        </button>
+
+                        <p class="checkout-secure-note">
+                            Your order details are submitted securely.
+                        </p>
+
+                    </form>
+
+                </section>
+
+                <!-- ORDER SUMMARY -->
+
+                <aside class="checkout-summary-section">
+
+                    <div class="checkout-summary-heading">
+                        <span class="checkout-eyebrow">YOUR SELECTION</span>
+                        <h2>Order Summary</h2>
+                    </div>
+
+                    <div id="checkoutItems">
+                        <p class="checkout-loading">
+                            Preparing your order...
+                        </p>
+                    </div>
+
+                    <div id="checkoutTotal"></div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="checkout-footer">
+
+        <div class="checkout-footer-brand">
+            <h2>आर्यक्षम</h2>
+            <p>Elegance Beyond Time.</p>
+            <span>A CONTEMPORARY FASHION HOUSE</span>
+        </div>
+
+        <div class="checkout-footer-bottom">
+            &copy; 2026 आर्यक्षम. All rights reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

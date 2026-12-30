@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="View and manage your orders at आर्यक्षम. Elegance Beyond Time.">
+
+    <title>My Orders | आर्यक्षम</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/orders.css">
+
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/cart.js" defer></script>
+    <script src="../js/orders.js" defer></script>
+</head>
+
+<body class="orders-page-body">
+
+    <!-- HEADER -->
+
+    <header class="orders-header">
+        <div class="orders-header-inner">
+
+            <a href="../home.html" class="orders-brand">
+                आर्यक्षम
+            </a>
+
+            <nav class="orders-nav">
+                <a href="../home.html">HOME</a>
+                <a href="products.html">COLLECTION</a>
+                <a href="cart.html">
+                    BAG (<span id="cartCount">0</span>)
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="orders-main">
+
+        <div class="orders-container">
+
+            <section class="orders-heading">
+
+                <span class="orders-eyebrow">
+                    YOUR SHOPPING HISTORY
+                </span>
+
+                <h1>My Orders<span>.</span></h1>
+
+                <p>
+                    Every purchase tells a story.
+                    Revisit your selections and track their journey.
+                </p>
+
+            </section>
+
+            <div id="ordersMessage"
+                 class="orders-message"
+                 role="status">
+            </div>
+
+            <section id="ordersContainer"
+                     class="orders-container-content"
+                     aria-live="polite">
+
+                <p class="orders-loading">
+                    Preparing your order history...
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="orders-footer">
+
+        <div class="orders-footer-brand">
+            <h2>आर्यक्षम</h2>
+            <p>Elegance Beyond Time.</p>
+            <span>A CONTEMPORARY FASHION HOUSE</span>
+        </div>
+
+        <div class="orders-footer-links">
+            <a href="../home.html">HOME</a>
+            <a href="products.html">COLLECTION</a>
+            <a href="cart.html">SHOPPING BAG</a>
+        </div>
+
+        <div class="orders-footer-bottom">
+            &copy; 2026 आर्यक्षम. All rights reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

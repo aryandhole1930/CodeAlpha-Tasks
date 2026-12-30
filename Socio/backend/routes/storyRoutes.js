@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const verifyToken = require('../middleware/authMiddleware');
+const upload = require('../middleware/uploadMiddleware');
+const { getStories, createStory, viewStory, deleteStory } = require('../controllers/storyController');
+router.use(verifyToken);
+router.get('/', getStories);
+router.post('/', upload.single('story_image'), createStory);
+router.post('/:storyId/view', viewStory);
+router.delete('/:storyId', deleteStory);
+module.exports = router;

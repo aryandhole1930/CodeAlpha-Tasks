@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<script>
+    // Set preview authentication token
+    localStorage.setItem('authToken', 'preview-token');
+
+    // Set preview user details
+    localStorage.setItem(
+        'user',
+        JSON.stringify({
+            id: 1,
+            username: 'preview',
+            full_name: 'Preview User'
+        })
+    );
+
+    // Redirect to Home Page
+    location.href = '/frontend/pages/home.html';
+</script>

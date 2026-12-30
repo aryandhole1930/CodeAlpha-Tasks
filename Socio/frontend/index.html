@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#090b12">
+
+    <title>Socio · Your people, your moments</title>
+
+    <!-- Internal Styles -->
+    <style>
+        body {
+            margin: 0;
+            background: #090b12;
+            color: #f4f5fb;
+            font: 15px system-ui;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand {
+            font: 700 36px system-ui;
+            letter-spacing: -2px;
+        }
+
+        .brand span {
+            color: #a79aff;
+        }
+
+        .loading {
+            color: #9299ad;
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <div class="brand">
+            so<span>cio.</span>
+        </div>
+
+        <p class="loading">
+            Taking you to your space…
+        </p>
+    </main>
+
+    <!-- Redirect Logic -->
+    <script>
+        location.replace(
+            localStorage.getItem('authToken')
+                ? 'pages/home.html'
+                : 'pages/login.html'
+        );
+    </script>
+
+</body>
+</html>

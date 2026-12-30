@@ -1,0 +1,1238 @@
+
+/* =========================================================
+   ARYAKSHAM — HOMEPAGE
+   Premium Contemporary Fashion House
+   ========================================================= */
+
+/* ---------- DESIGN TOKENS ---------- */
+
+.home-page {
+    --home-ivory: #F3EDE3;
+    --home-light: #FAF7F1;
+    --home-sand: #D5C4AD;
+    --home-taupe: #A48C70;
+    --home-espresso: #49372C;
+    --home-dark: #30231D;
+    --home-gold: #B59A6A;
+    --home-muted: #887968;
+
+    background: var(--home-light);
+    color: var(--home-dark);
+    font-family: "DM Sans", sans-serif;
+    margin: 0;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+    box-sizing: border-box;
+}
+
+.home-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-page button,
+.home-page input {
+    font: inherit;
+}
+
+.home-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.home-page .loading-message {
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    color: var(--home-muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ---------- ANNOUNCEMENT BAR ---------- */
+
+.home-page .announcement-bar {
+    min-height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 7px 15px;
+    background: var(--home-dark);
+    color: var(--home-ivory);
+}
+
+.home-page .announcement-bar p {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 500;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.home-page .site-header {
+    position: relative;
+    z-index: 20;
+    background: var(--home-light);
+    border-bottom: 1px solid rgba(73, 55, 44, 0.12);
+}
+
+.home-page .header-main {
+    width: min(1440px, 100%);
+    min-height: 94px;
+    margin: auto;
+    padding: 15px 6%;
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 380px) 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.home-page .brand-logo,
+.home-page .footer-logo {
+    font-family: "Noto Serif Devanagari", serif;
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--home-espresso);
+    white-space: nowrap;
+}
+
+.home-page .header-search {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(73, 55, 44, 0.38);
+}
+
+.home-page .header-search input {
+    width: 100%;
+    height: 100%;
+    padding: 0 10px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--home-dark);
+    font-size: 12px;
+}
+
+.home-page .header-search input::placeholder {
+    color: #998D80;
+}
+
+.home-page .header-search button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.home-page .search-icon {
+    position: relative;
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--home-espresso);
+    border-radius: 50%;
+}
+
+.home-page .search-icon::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 1.5px;
+    right: -5px;
+    bottom: -2px;
+    background: var(--home-espresso);
+    transform: rotate(45deg);
+}
+
+.home-page .header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 25px;
+}
+
+.home-page .header-actions a {
+    position: relative;
+    color: var(--home-espresso);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.25s ease;
+}
+
+.home-page .header-actions a:hover {
+    color: var(--home-gold);
+}
+
+.home-page .cart-link span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 17px;
+    height: 17px;
+    margin-left: 3px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: var(--home-espresso);
+    color: white;
+    font-size: 9px;
+}
+
+
+/* ---------- COLLECTION NAVIGATION ---------- */
+
+.home-page .collection-navigation {
+    min-height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(28px, 5vw, 70px);
+    padding: 10px 20px 13px;
+}
+
+.home-page .collection-navigation a {
+    color: var(--home-espresso);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+
+.home-page .collection-navigation a:hover {
+    color: var(--home-gold);
+}
+
+
+/* ---------- HERO SECTION ---------- */
+
+.home-page .home-hero {
+    position: relative;
+    min-height: min(680px, 72vw);
+    height: 620px;
+    overflow: hidden;
+    background: #76685B;
+    color: white;
+}
+
+.home-page .hero-image,
+.home-page .hero-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.home-page .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+}
+
+.home-page .hero-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(28, 22, 18, 0.69) 0%,
+            rgba(28, 22, 18, 0.43) 42%,
+            rgba(28, 22, 18, 0.04) 100%
+        );
+}
+
+.home-page .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: min(530px, 80%);
+    transform: translateY(-50%);
+}
+
+.home-page .hero-eyebrow,
+.home-page .section-eyebrow {
+    display: block;
+    color: var(--home-gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.7;
+}
+
+.home-page .hero-eyebrow {
+    color: #E8D9C5;
+}
+
+.home-page .hero-content h1 {
+    margin: 23px 0 18px;
+    color: #FFF9F0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(58px, 7.2vw, 100px);
+    font-weight: 400;
+    line-height: 0.91;
+    letter-spacing: -2px;
+}
+
+.home-page .hero-content p {
+    max-width: 390px;
+    margin: 0 0 32px;
+    color: rgba(255, 249, 240, 0.87);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+.home-page .hero-button {
+    min-height: 49px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding: 0 23px;
+    border: 1px solid rgba(255, 249, 240, 0.8);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.home-page .hero-button:hover {
+    background: var(--home-light);
+    color: var(--home-dark);
+}
+
+.home-page .hero-button span {
+    font-size: 16px;
+}
+
+.home-page .hero-bottom-note {
+    position: absolute;
+    right: 6%;
+    bottom: 27px;
+    left: 6%;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255, 249, 240, 0.8);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* ---------- BRAND INTRODUCTION ---------- */
+
+.home-page .brand-introduction {
+    padding: 105px 20px 100px;
+    text-align: center;
+    background: var(--home-light);
+}
+
+.home-page .brand-introduction .section-eyebrow {
+    color: var(--home-taupe);
+}
+
+.home-page .brand-introduction h2 {
+    margin: 23px auto 18px;
+    color: var(--home-espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(35px, 4.5vw, 57px);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.home-page .brand-introduction p {
+    max-width: 570px;
+    margin: auto;
+    color: var(--home-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ---------- SECTION HEADINGS ---------- */
+
+.home-page .collections-section,
+.home-page .featured-section {
+    padding: 75px 7%;
+}
+
+.home-page .collections-section {
+    background: var(--home-ivory);
+}
+
+.home-page .featured-section {
+    background: var(--home-light);
+}
+
+.home-page .section-heading {
+    max-width: 1440px;
+    margin: 0 auto 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+.home-page .section-heading .section-eyebrow {
+    color: var(--home-taupe);
+}
+
+.home-page .section-heading h2 {
+    margin: 8px 0 0;
+    color: var(--home-espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(35px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.home-page .text-link {
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--home-taupe);
+    color: var(--home-espresso);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.home-page .text-link:hover {
+    color: var(--home-gold);
+}
+
+
+/* ---------- COLLECTION CARDS ---------- */
+
+.home-page .category-grid {
+    max-width: 1440px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.home-page .category-card {
+    min-height: 225px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid rgba(73, 55, 44, 0.13);
+    background: #E9DFD1;
+    color: var(--home-espresso);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.home-page .category-card:hover {
+    background: #DED0BD;
+    transform: translateY(-4px);
+}
+
+.home-page .category-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: auto;
+    border: 1px solid rgba(73, 55, 44, 0.22);
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.home-page .category-card h3 {
+    margin: 25px 0 7px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.home-page .category-card > span:last-child {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* ---------- FEATURED PRODUCT GRID ---------- */
+
+.home-page .product-grid {
+    max-width: 1440px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-page .product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(73, 55, 44, 0.10);
+    background: #FFFFFF;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-page .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(48, 35, 29, 0.09);
+}
+
+.home-page .product-card-link {
+    display: block;
+    height: 100%;
+}
+
+.home-page .product-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--home-ivory);
+}
+
+.home-page .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.home-page .product-card:hover .product-image img {
+    transform: scale(1.045);
+}
+
+.home-page .product-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--home-ivory);
+    font-size: 35px;
+}
+
+.home-page .product-info {
+    padding: 19px 17px 20px;
+}
+
+.home-page .product-category {
+    color: var(--home-taupe);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.home-page .product-info h3 {
+    margin: 9px 0;
+    color: var(--home-espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.home-page .product-description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 14px;
+    color: var(--home-muted);
+    font-size: 11px;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.home-page .product-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(73, 55, 44, 0.12);
+}
+
+.home-page .product-card-bottom strong {
+    color: var(--home-espresso);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.home-page .stock-label {
+    color: #75816B;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+/* ---------- BRAND STATEMENT ---------- */
+
+.home-page .brand-statement {
+    min-height: 410px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 75px 20px;
+    background:
+        linear-gradient(
+            rgba(48, 35, 29, 0.80),
+            rgba(48, 35, 29, 0.80)
+        ),
+        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=85")
+        center 48% / cover no-repeat;
+    text-align: center;
+    color: var(--home-light);
+}
+
+.home-page .statement-content {
+    max-width: 680px;
+}
+
+.home-page .statement-content .section-eyebrow {
+    color: #D6C1A1;
+}
+
+.home-page .statement-content h2 {
+    margin: 18px 0;
+    color: #FFF9F0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(45px, 6vw, 72px);
+    font-weight: 400;
+    line-height: 0.98;
+}
+
+.home-page .statement-content p {
+    margin: 0 auto 26px;
+    color: rgba(255, 249, 240, 0.82);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.home-page .statement-link {
+    display: inline-block;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--home-gold);
+    color: #FFF9F0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------- SHOPPING BENEFITS ---------- */
+
+.home-page .shopping-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    padding: 75px 8%;
+    background: var(--home-ivory);
+}
+
+.home-page .benefit-item {
+    text-align: center;
+}
+
+.home-page .benefit-symbol {
+    display: block;
+    margin-bottom: 17px;
+    color: var(--home-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+}
+
+.home-page .benefit-item h3 {
+    margin: 0 0 9px;
+    color: var(--home-espresso);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.home-page .benefit-item p {
+    max-width: 290px;
+    margin: auto;
+    color: var(--home-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+.home-page .site-footer {
+    padding: 65px 7% 0;
+    background: var(--home-dark);
+    color: var(--home-ivory);
+}
+
+.home-page .footer-main {
+    max-width: 1440px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 50px;
+    padding-bottom: 55px;
+}
+
+.home-page .footer-logo {
+    display: inline-block;
+    color: var(--home-ivory);
+    font-size: 37px;
+}
+
+.home-page .footer-brand > p {
+    margin: 12px 0 8px;
+    color: #D3C3B0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+}
+
+.home-page .footer-brand > span {
+    color: #B7A795;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.home-page .footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.home-page .footer-column h3 {
+    margin: 5px 0 9px;
+    color: var(--home-gold);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.home-page .footer-column a,
+.home-page .footer-column p {
+    margin: 0;
+    color: #D4C9BD;
+    font-size: 11px;
+    line-height: 1.8;
+    transition: color 0.25s ease;
+}
+
+.home-page .footer-column a:hover {
+    color: white;
+}
+
+.home-page .footer-column p {
+    max-width: 230px;
+}
+
+.home-page .footer-bottom {
+    min-height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid rgba(243, 237, 227, 0.16);
+}
+
+.home-page .footer-bottom p,
+.home-page .footer-bottom span {
+    margin: 0;
+    color: #B7A99A;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+}
+
+.home-page .footer-bottom span {
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------- RESPONSIVE: TABLETS ---------- */
+
+@media (max-width: 1000px) {
+
+    .home-page .header-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .home-page .header-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    .home-page .header-actions {
+        gap: 18px;
+    }
+
+    .home-page .category-grid,
+    .home-page .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .category-card {
+        min-height: 210px;
+    }
+
+    .home-page .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+    }
+
+    .home-page .home-hero {
+        height: 560px;
+    }
+}
+
+
+/* ---------- RESPONSIVE: MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .home-page .announcement-bar p {
+        font-size: 8px;
+        letter-spacing: 1.7px;
+    }
+
+    .home-page .header-main {
+        min-height: auto;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 16px 5%;
+    }
+
+    .home-page .brand-logo {
+        font-size: 29px;
+    }
+
+    .home-page .header-actions {
+        gap: 13px;
+    }
+
+    .home-page .header-actions a {
+        font-size: 10px;
+    }
+
+    .home-page .header-actions a:nth-child(2) {
+        display: none;
+    }
+
+    .home-page .header-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: 39px;
+    }
+
+    .home-page .collection-navigation {
+        justify-content: flex-start;
+        gap: 25px;
+        overflow-x: auto;
+        padding: 13px 5%;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .home-page .collection-navigation::-webkit-scrollbar {
+        display: none;
+    }
+
+    .home-page .collection-navigation a {
+        font-size: 9px;
+    }
+
+    .home-page .home-hero {
+        height: 570px;
+        min-height: 0;
+    }
+
+    .home-page .hero-image img {
+        object-position: 57% center;
+    }
+
+    .home-page .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(28, 22, 18, 0.70),
+            rgba(28, 22, 18, 0.22)
+        );
+    }
+
+    .home-page .hero-content {
+        left: 7%;
+        width: 86%;
+    }
+
+    .home-page .hero-content h1 {
+        font-size: clamp(57px, 15vw, 78px);
+        letter-spacing: -1px;
+    }
+
+    .home-page .hero-content p {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .home-page .hero-bottom-note {
+        right: 7%;
+        left: 7%;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .home-page .brand-introduction {
+        padding: 75px 7%;
+    }
+
+    .home-page .brand-introduction h2 {
+        font-size: 37px;
+    }
+
+    .home-page .brand-introduction p {
+        font-size: 12px;
+    }
+
+    .home-page .collections-section,
+    .home-page .featured-section {
+        padding: 60px 5%;
+    }
+
+    .home-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 27px;
+    }
+
+    .home-page .section-heading h2 {
+        font-size: 39px;
+    }
+
+    .home-page .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .home-page .category-card {
+        min-height: 180px;
+        padding: 15px;
+    }
+
+    .home-page .category-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+    .home-page .category-card h3 {
+        font-size: 25px;
+    }
+
+    .home-page .category-card > span:last-child {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .home-page .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .home-page .product-info {
+        padding: 13px 11px 14px;
+    }
+
+    .home-page .product-info h3 {
+        font-size: 20px;
+    }
+
+    .home-page .product-description {
+        font-size: 10px;
+    }
+
+    .home-page .product-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .home-page .brand-statement {
+        min-height: 350px;
+        padding: 60px 7%;
+    }
+
+    .home-page .statement-content h2 {
+        font-size: 52px;
+    }
+
+    .home-page .shopping-benefits {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 8%;
+    }
+
+    .home-page .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .home-page .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .home-page .footer-logo {
+        font-size: 32px;
+    }
+
+    .home-page .site-footer {
+        padding: 50px 6% 0;
+    }
+
+    .home-page .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 17px 0;
+    }
+
+}
+
+
+/* ---------- SMALL MOBILE ---------- */
+
+@media (max-width: 360px) {
+
+    .home-page .header-actions {
+        gap: 9px;
+    }
+
+    .home-page .brand-logo {
+        font-size: 25px;
+    }
+
+    .home-page .category-card {
+        min-height: 160px;
+        padding: 12px;
+    }
+
+    .home-page .category-card h3 {
+        font-size: 22px;
+    }
+
+    .home-page .product-grid {
+        gap: 9px;
+    }
+
+}
+
+.home-page .logout-button {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #49372C;
+    padding: 0;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.home-page .logout-button:hover {
+    color: #A48C70;
+}
+
+.home-page .logout-button[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   PREMIUM COLLECTION CARDS
+========================================= */
+
+.home-page .collections-section {
+    padding-top: 90px;
+    padding-bottom: 100px;
+}
+
+.home-page .category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 38px;
+}
+
+.home-page .category-card {
+    display: block;
+    position: relative;
+    min-width: 0;
+    height: 390px;
+    overflow: hidden;
+    background: #D5C4AD;
+    text-decoration: none;
+    border-radius: 2px;
+}
+
+.home-page .category-card-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #E5D8C6,
+        #A48C70
+    );
+}
+
+.home-page .category-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s ease;
+}
+
+.home-page .category-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(35, 25, 19, 0.78) 0%,
+        rgba(35, 25, 19, 0.25) 42%,
+        rgba(35, 25, 19, 0.02) 100%
+    );
+    transition: background 0.4s ease;
+}
+
+.home-page .category-card-content {
+    position: absolute;
+    left: 25px;
+    right: 20px;
+    bottom: 27px;
+    z-index: 2;
+    color: #FAF7F1;
+}
+
+.home-page .category-card-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: rgba(250, 247, 241, 0.8);
+}
+
+.home-page .category-card-content h3 {
+    margin: 0 0 17px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1;
+    color: #FAF7F1;
+}
+
+.home-page .category-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(250, 247, 241, 0.65);
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    color: #FAF7F1;
+    transition: gap 0.3s ease;
+}
+
+.home-page .category-card-link span {
+    font-size: 14px;
+}
+
+.home-page .category-card:hover .category-card-image {
+    transform: scale(1.07);
+}
+
+.home-page .category-card:hover .category-card-link {
+    gap: 19px;
+}
+
+.home-page .category-card:hover .category-card-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(35, 25, 19, 0.85) 0%,
+        rgba(35, 25, 19, 0.3) 50%,
+        rgba(35, 25, 19, 0.05) 100%
+    );
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .home-page .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-page .category-card {
+        height: 360px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .home-page .collections-section {
+        padding-top: 65px;
+        padding-bottom: 70px;
+    }
+
+    .home-page .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .home-page .category-card {
+        height: 270px;
+    }
+
+    .home-page .category-card-content {
+        left: 14px;
+        right: 10px;
+        bottom: 18px;
+    }
+
+    .home-page .category-card-content h3 {
+        font-size: 27px;
+        margin-bottom: 12px;
+    }
+
+    .home-page .category-card-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .home-page .category-card-link {
+        font-size: 8px;
+        gap: 6px;
+        letter-spacing: 0.8px;
+    }
+}

@@ -1,0 +1,513 @@
+
+/* =========================================
+   आर्याक्षम् — WELCOME PAGE
+   Contemporary Indian Fashion House
+========================================= */
+
+/* ---------- DESIGN FOUNDATION ---------- */
+
+:root {
+    --ivory: #F3EDE3;
+    --ivory-light: #FAF7F1;
+    --sand: #D5C4AD;
+    --taupe: #A48C70;
+    --espresso: #49372C;
+    --dark: #30241E;
+    --gold: #B59A6A;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--ivory);
+    color: var(--espresso);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.welcome-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 7%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- HEADER ---------- */
+
+.welcome-header {
+    min-height: 115px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    border-bottom: 1px solid rgba(73, 55, 44, 0.16);
+}
+
+/* ---------- BRAND IDENTITY ---------- */
+
+.brand-identity {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--espresso);
+}
+
+.brand-emblem {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.brand-emblem::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(181, 154, 106, 0.55);
+    border-radius: 50%;
+}
+
+.brand-identity:hover .brand-emblem {
+    transform: rotate(12deg);
+    background: rgba(181, 154, 106, 0.08);
+}
+
+.brand-mark {
+    width: fit-content;
+    color: var(--espresso);
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 43px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.header-caption {
+    text-align: center;
+    color: var(--taupe);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.header-login {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--espresso);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    transition: color 0.3s ease;
+}
+
+.header-login span {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.header-login:hover {
+    color: var(--gold);
+}
+
+/* ---------- HERO LAYOUT ---------- */
+
+.welcome-hero {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 7%;
+    padding: 65px 0;
+}
+
+/* ---------- HERO COPY ---------- */
+
+.hero-copy {
+    max-width: 510px;
+    padding: 20px 0;
+    animation: revealContent 0.9s ease both;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 28px;
+    color: var(--taupe);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.hero-copy h1 {
+    color: var(--espresso);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5.5vw, 76px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -1.5px;
+}
+
+.hero-copy h1 span {
+    display: block;
+    color: var(--taupe);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 405px;
+    margin-top: 27px;
+    color: #79685B;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- PRIMARY BUTTON ---------- */
+
+.get-started-btn {
+    width: fit-content;
+    min-height: 54px;
+    margin-top: 37px;
+    padding: 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--espresso);
+    color: var(--ivory-light);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.get-started-btn:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+}
+
+.button-arrow {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* ---------- COLLECTION NOTE ---------- */
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 65px;
+}
+
+.note-line {
+    width: 35px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-note span:last-child {
+    color: var(--taupe);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* ---------- EDITORIAL IMAGE ---------- */
+
+.hero-image {
+    position: relative;
+    width: 100%;
+    height: min(620px, 68vh);
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--sand);
+    animation: revealImage 1s ease both;
+    animation-delay: 0.15s;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 30%;
+    transition: transform 1s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.035);
+}
+
+.image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    background: linear-gradient(
+        transparent,
+        rgba(35, 25, 19, 0.65)
+    );
+    color: var(--white);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+}
+
+/* ---------- FOOTER ---------- */
+
+.welcome-footer {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(73, 55, 44, 0.16);
+    color: var(--taupe);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes revealContent {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes revealImage {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 950px) {
+
+    .welcome-page {
+        padding: 0 5%;
+    }
+
+    .welcome-header {
+        min-height: 100px;
+    }
+
+    .brand-mark {
+        font-size: 36px;
+    }
+
+    .brand-emblem {
+        width: 42px;
+        height: 42px;
+        font-size: 25px;
+    }
+
+    .brand-identity {
+        gap: 11px;
+    }
+
+    .welcome-hero {
+        gap: 5%;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(46px, 6vw, 62px);
+    }
+
+    .hero-image {
+        height: 540px;
+        min-height: 380px;
+    }
+
+    .hero-note {
+        margin-top: 45px;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 650px) {
+
+    .welcome-page {
+        padding: 0 6%;
+    }
+
+    .welcome-header {
+        min-height: 85px;
+        grid-template-columns: 1fr auto;
+    }
+
+    .brand-identity {
+        gap: 9px;
+    }
+
+    .brand-mark {
+        font-size: 30px;
+    }
+
+    .brand-emblem {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+    }
+
+    .brand-emblem::before {
+        inset: 3px;
+    }
+
+    .header-caption {
+        display: none;
+    }
+
+    .header-login {
+        font-size: 9px;
+    }
+
+    .welcome-hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 48px 0;
+    }
+
+    .hero-copy {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .eyebrow {
+        margin-bottom: 22px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(49px, 12vw, 65px);
+    }
+
+    .hero-description {
+        margin-top: 20px;
+        font-size: 12px;
+    }
+
+    .get-started-btn {
+        margin-top: 27px;
+        min-height: 50px;
+    }
+
+    .hero-note {
+        margin-top: 35px;
+    }
+
+    .hero-note span:last-child {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .hero-image {
+        height: 480px;
+        min-height: 0;
+    }
+
+    .image-caption {
+        padding: 17px;
+        font-size: 7px;
+    }
+
+    .welcome-footer {
+        min-height: 58px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ---------- SMALL MOBILE ---------- */
+
+@media (max-width: 380px) {
+
+    .brand-mark {
+        font-size: 26px;
+    }
+
+    .brand-emblem {
+        width: 33px;
+        height: 33px;
+        font-size: 20px;
+    }
+
+    .brand-identity {
+        gap: 7px;
+    }
+
+    .hero-copy h1 {
+        font-size: 46px;
+    }
+
+    .hero-image {
+        height: 390px;
+    }
+
+    .welcome-footer {
+        font-size: 6px;
+    }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

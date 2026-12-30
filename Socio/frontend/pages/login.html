@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Socio</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+<main class="auth-page">
+
+    <section class="auth-showcase">
+        <a href="../index.html" class="showcase-brand">so<span>cio.</span></a>
+
+        <div class="showcase-content">
+            <span class="eyebrow">YOUR WORLD. YOUR PEOPLE.</span>
+            <h1>Every moment<br>deserves to be <span>shared.</span></h1>
+            <p>Discover stories, share your world and connect with people who make every moment memorable.</p>
+
+           <div class="visual-collage photo-collage">
+    <div class="photo-tile photo-one">
+        <div class="photo-overlay">
+            <span>✦</span>
+            <p>Moments worth sharing</p>
+        </div>
+    </div>
+
+    <div class="photo-tile photo-two">
+        <div class="photo-overlay">
+            <span>♡</span>
+            <p>Find your people</p>
+        </div>
+    </div>
+
+    <div class="photo-tile photo-three">
+        <div class="photo-overlay">
+            <span>✧</span>
+            <p>Life looks good here</p>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <p class="showcase-footer">A little more connected. A lot more you.</p>
+    </section>
+
+    <section class="auth-form-side">
+        <div class="auth-card">
+
+            <div class="mobile-brand">so<span>cio.</span></div>
+
+            <div class="form-intro">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Sign in to Socio</h2>
+                <p>Pick up right where you left off.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password" required>
+                        <button type="button" class="password-toggle"
+                            id="togglePassword" data-toggle="password">SHOW</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-button" id="loginButton">
+                    Sign In <span>→</span>
+                </button>
+
+                <p class="auth-message" id="authMessage" aria-live="polite"></p>
+            </form>
+
+            <div class="auth-divider"><span>NEW TO SOCIO?</span></div>
+
+            <a href="register.html" class="secondary-button">Create an account</a>
+
+            <p class="auth-terms">By continuing, you agree to use Socio responsibly.</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>
